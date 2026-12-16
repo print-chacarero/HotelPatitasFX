@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cl.duoc.hotelpatitas.controller.MascotaController"
+            stylesheets="@styles.css"
+            prefWidth="1120" prefHeight="680">
+
+    <top>
+        <VBox spacing="4" style="-fx-padding: 14 16 8 16;">
+            <Label text="Hotel Patitas - Gestión de Mascotas y Dueños" styleClass="titulo-app"/>
+            <Label text="Registro, consulta, edición, eliminación y búsqueda de mascotas hospedadas"/>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.44" style="-fx-padding: 8 16 12 16;">
+            <items>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="12" styleClass="tarjeta">
+                            <Label text="Datos de la Mascota" styleClass="subtitulo-seccion"/>
+
+                            <GridPane hgap="8" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints prefWidth="135"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtCodigo" promptText="Ej: M001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtNombre" promptText="Ej: Toby" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Edad (años):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtEdad" promptText="Ej: 3" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <Label text="Peso (kg):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtPeso" promptText="Ej: 12.5" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                <Label text="Días estadía:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtDiasEstadia" promptText="Ej: 4" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                <Label text="Tipo mascota:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                                <Label text="Dueño:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbDueno" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                            </GridPane>
+
+                            <Separator/>
+                            <Label text="Atributos Específicos por Tipo" styleClass="subtitulo-seccion"/>
+
+                            <GridPane hgap="8" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints prefWidth="135"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="Tamaño (Perro):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbTamano" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Requiere paseo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbRequierePaseo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Tipo pelaje (Gato):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtTipoPelaje" promptText="Ej: Corto / Largo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <Label text="Es interior (Gato):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbEsInterior" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                <Label text="Tamaño jaula (Conejo):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtTamanoJaula" promptText="Ej: Grande" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                <Label text="Requiere heno:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbRequiereHeno" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                            </GridPane>
+
+                            <FlowPane hgap="8" vgap="8">
+                                <Button text="Guardar" onAction="#guardarMascota" styleClass="btn-primario"/>
+                                <Button text="Actualizar" onAction="#actualizarMascota" styleClass="btn-secundario"/>
+                                <Button text="Eliminar" onAction="#eliminarMascota" styleClass="btn-peligro"/>
+                                <Button text="Limpiar" onAction="#limpiar" styleClass="btn-secundario"/>
+                            </FlowPane>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <VBox spacing="10" styleClass="tarjeta">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Buscar (código o RUT):"/>
+                        <TextField fx:id="txtBuscar" promptText="Ej: M001 o 12345678-9" HBox.hgrow="ALWAYS"/>
+                        <Button text="Buscar" onAction="#buscarMascota" styleClass="btn-secundario"/>
+                    </HBox>
+
+                    <TableView fx:id="tablaMascotas" onMouseClicked="#seleccionarMascota" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
+                            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="110"/>
+                            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/>
+                            <TableColumn fx:id="colEdad" text="Edad" prefWidth="60"/>
+                            <TableColumn fx:id="colPeso" text="Peso" prefWidth="65"/>
+                            <TableColumn fx:id="colDias" text="Días" prefWidth="55"/>
+                            <TableColumn fx:id="colEstado" text="Estado" prefWidth="95"/>
+                            <TableColumn fx:id="colDueno" text="Dueño" prefWidth="150"/>
+                            <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="190"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="estado-bar">
+            <Label fx:id="lblEstado" text="Listo."/>
+        </HBox>
+    </bottom>
+</BorderPane>
