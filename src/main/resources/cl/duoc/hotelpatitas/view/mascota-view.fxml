@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -8,17 +7,17 @@
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="cl.duoc.hotelpatitas.controller.MascotaController"
             stylesheets="@styles.css"
-            prefWidth="1120" prefHeight="680">
+            prefWidth="1240" prefHeight="720">
 
     <top>
         <VBox spacing="4" style="-fx-padding: 14 16 8 16;">
             <Label text="Hotel Patitas - Gestión de Mascotas y Dueños" styleClass="titulo-app"/>
-            <Label text="Registro, consulta, edición, eliminación y búsqueda de mascotas hospedadas"/>
+            <Label text="Registro, consulta, edición, eliminación, baño y búsqueda de mascotas hospedadas"/>
         </VBox>
     </top>
 
     <center>
-        <SplitPane dividerPositions="0.44" style="-fx-padding: 8 16 12 16;">
+        <SplitPane dividerPositions="0.43" style="-fx-padding: 8 16 12 16;">
             <items>
                 <ScrollPane fitToWidth="true">
                     <content>
@@ -27,7 +26,7 @@
 
                             <GridPane hgap="8" vgap="8">
                                 <columnConstraints>
-                                    <ColumnConstraints prefWidth="135"/>
+                                    <ColumnConstraints prefWidth="140"/>
                                     <ColumnConstraints hgrow="ALWAYS"/>
                                 </columnConstraints>
 
@@ -44,7 +43,7 @@
                                 <TextField fx:id="txtPeso" promptText="Ej: 12.5" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
                                 <Label text="Días estadía:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                                <TextField fx:id="txtDiasEstadia" promptText="Ej: 4" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                <TextField fx:id="txtDias" promptText="Ej: 4" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
                                 <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
                                 <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
@@ -61,7 +60,7 @@
 
                             <GridPane hgap="8" vgap="8">
                                 <columnConstraints>
-                                    <ColumnConstraints prefWidth="135"/>
+                                    <ColumnConstraints prefWidth="140"/>
                                     <ColumnConstraints hgrow="ALWAYS"/>
                                 </columnConstraints>
 
@@ -69,27 +68,50 @@
                                 <ComboBox fx:id="cmbTamano" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
                                 <Label text="Requiere paseo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                                <ComboBox fx:id="cmbRequierePaseo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <ComboBox fx:id="cmbPaseo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
                                 <Label text="Tipo pelaje (Gato):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                                <TextField fx:id="txtTipoPelaje" promptText="Ej: Corto / Largo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <ComboBox fx:id="cmbPelaje" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
                                 <Label text="Es interior (Gato):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                                <ComboBox fx:id="cmbEsInterior" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <ComboBox fx:id="cmbInterior" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
                                 <Label text="Tamaño jaula (Conejo):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                                <TextField fx:id="txtTamanoJaula" promptText="Ej: Grande" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                <ComboBox fx:id="cmbJaula" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
                                 <Label text="Requiere heno:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                                <ComboBox fx:id="cmbRequiereHeno" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                <ComboBox fx:id="cmbHeno" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
                             </GridPane>
 
                             <FlowPane hgap="8" vgap="8">
                                 <Button text="Guardar" onAction="#guardarMascota" styleClass="btn-primario"/>
+                                <Button text="Seleccionar" onAction="#seleccionarMascota" styleClass="btn-secundario"/>
                                 <Button text="Actualizar" onAction="#actualizarMascota" styleClass="btn-secundario"/>
                                 <Button text="Eliminar" onAction="#eliminarMascota" styleClass="btn-peligro"/>
+                                <Button text="Baño" onAction="#darBano" styleClass="btn-secundario"/>
                                 <Button text="Limpiar" onAction="#limpiar" styleClass="btn-secundario"/>
                             </FlowPane>
+
+                            <Separator/>
+                            <Label text="Nuevo Dueño" styleClass="subtitulo-seccion"/>
+
+                            <GridPane hgap="8" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints prefWidth="140"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="RUT:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtRutDueno" promptText="Ej: 12345678-9" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Nombre completo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtNombreDueno" promptText="Ej: Ana Pérez" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Teléfono:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtTelefonoDueno" promptText="Ej: +56912345678" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                            </GridPane>
+
+                            <Button text="Registrar Dueño" onAction="#registrarDueno" styleClass="btn-primario"/>
                         </VBox>
                     </content>
                 </ScrollPane>
@@ -103,15 +125,17 @@
 
                     <TableView fx:id="tablaMascotas" onMouseClicked="#seleccionarMascota" VBox.vgrow="ALWAYS">
                         <columns>
-                            <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
-                            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="110"/>
-                            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/>
-                            <TableColumn fx:id="colEdad" text="Edad" prefWidth="60"/>
-                            <TableColumn fx:id="colPeso" text="Peso" prefWidth="65"/>
+                            <TableColumn fx:id="colCodigo" text="Código" prefWidth="75"/>
+                            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="100"/>
+                            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80"/>
+                            <TableColumn fx:id="colEdad" text="Edad" prefWidth="55"/>
+                            <TableColumn fx:id="colPeso" text="Peso" prefWidth="60"/>
                             <TableColumn fx:id="colDias" text="Días" prefWidth="55"/>
-                            <TableColumn fx:id="colEstado" text="Estado" prefWidth="95"/>
-                            <TableColumn fx:id="colDueno" text="Dueño" prefWidth="150"/>
-                            <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="190"/>
+                            <TableColumn fx:id="colEstado" text="Estado" prefWidth="90"/>
+                            <TableColumn fx:id="colDueno" text="Dueño" prefWidth="135"/>
+                            <TableColumn fx:id="colCosto" text="Costo" prefWidth="85"/>
+                            <TableColumn fx:id="colBano" text="Baño" prefWidth="75"/>
+                            <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="170"/>
                         </columns>
                     </TableView>
                 </VBox>
