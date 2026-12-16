@@ -30,7 +30,7 @@ public abstract class Mascota {
 
     public void setCodigo(String codigo) {
         if (codigo == null || codigo.length() !=8) {
-            throw new IllegalArgumentException("El codigo debe tener el formato PER-001, GAT-001 o CON-001");
+            throw new IllegalArgumentException("El codigo debe tener el formato PER-0001, GAT-0001 o CON-0001");
         }
         this.codigo = codigo;
     }
