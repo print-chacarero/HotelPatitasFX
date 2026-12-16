@@ -1,72 +1,61 @@
 .root {
     -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #fdf8f3;
+}
+.label {
+    -fx-text-fill: #4a3b2f;
+}
+.header {
+    -fx-background-color: #7c4a1e;
+}
+.titulo {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.subtitulo {
     -fx-font-size: 13px;
-    -fx-background-color: #f4f6f9;
+    -fx-text-fill: #f5dcc3;
 }
-
-.titulo-app {
-    -fx-font-size: 20px;
+.section-title {
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1f2937;
+    -fx-text-fill: #7c4a1e;
 }
-
-.subtitulo-seccion {
-    -fx-font-size: 14px;
+.text-field {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #e3cdb5;
+    -fx-padding: 6;
+}
+.table-view {
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #e3cdb5;
+}
+.table-view .column-header {
+    -fx-background-color: #f3e3d1;
+}
+.button {
+    -fx-background-color: #ede0d2;
+    -fx-text-fill: #4a3b2f;
     -fx-font-weight: bold;
-    -fx-text-fill: #374151;
+    -fx-background-radius: 6;
+    -fx-padding: 7 15;
+    -fx-cursor: hand;
 }
-
-.tarjeta {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 8;
-    -fx-border-color: #d1d5db;
-    -fx-border-radius: 8;
-    -fx-border-width: 1;
-    -fx-padding: 14;
+.button:hover {
+    -fx-opacity: 0.85;
 }
-
-.btn-primario {
-    -fx-background-color: #2563eb;
+.primary-button {
+    -fx-background-color: #e07a1f;
     -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 6;
-    -fx-padding: 7 14 7 14;
-    -fx-cursor: hand;
 }
-
-.btn-primario:hover {
-    -fx-background-color: #1d4ed8;
-}
-
-.btn-secundario {
-    -fx-background-color: #e5e7eb;
-    -fx-text-fill: #111827;
-    -fx-font-weight: bold;
-    -fx-background-radius: 6;
-    -fx-padding: 7 14 7 14;
-    -fx-cursor: hand;
-}
-
-.btn-secundario:hover {
-    -fx-background-color: #d1d5db;
-}
-
-.btn-peligro {
-    -fx-background-color: #dc2626;
+.danger-button {
+    -fx-background-color: #c0392b;
     -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 6;
-    -fx-padding: 7 14 7 14;
-    -fx-cursor: hand;
 }
-
-.btn-peligro:hover {
-    -fx-background-color: #b91c1c;
-}
-
-.estado-bar {
-    -fx-background-color: #e5e7eb;
-    -fx-padding: 8 14 8 14;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1f2937;
+.status {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8a7563;
 }
