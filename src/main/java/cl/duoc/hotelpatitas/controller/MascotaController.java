@@ -190,7 +190,7 @@ public class MascotaController {
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
             alerta.setTitle("Selecciona una mascota");
             alerta.setHeaderText(null);
-            alerta.setContentText("Selecciona una fila de la tabla antes de selecciona.");
+            alerta.setContentText("Selecciona una fila de la tabla antes de seleccionar.");
             alerta.showAndWait();
             return;
         }
@@ -198,7 +198,8 @@ public class MascotaController {
         txtCodigo.setText(seleccionada.getCodigo());
         txtNombre.setText(seleccionada.getNombre());
         txtEdad.setText(Integer.toString(seleccionada.getEdad()));
-        txtPeso.setText(Integer.toString(seleccionada.getDiasEstadia()));
+        txtPeso.setText(Double.toString(seleccionada.getPeso()));
+        txtDias.setText(Integer.toString(seleccionada.getDiasEstadia()));
         cmbEstado.setValue(seleccionada.getEstado());
         cmbDueno.setValue(seleccionada.getDueno());
         if (seleccionada instanceof Perro) {
@@ -217,7 +218,7 @@ public class MascotaController {
             }
         } else if (seleccionada instanceof Conejo) {
             Conejo conejo = (Conejo) seleccionada;
-            cmbTipo.setValue("Coenjo");
+            cmbTipo.setValue("Conejo");
             cmbJaula.setValue(conejo.getTamanoJaula());
             if (conejo.isRequiereHeno()) {
                 cmbHeno.setValue("Si");
@@ -234,6 +235,8 @@ public class MascotaController {
                 resultado.add(mascota);
             }
         }
+        tablaMascotas.setItems(resultado);
+        lblEstado.setText("Mascotas encontradas: " + resultado.size());
     }
 
     @FXML
@@ -265,7 +268,7 @@ public class MascotaController {
         cmbDueno.setValue(null);
         cmbTamano.setValue(null);
         cmbPelaje.setValue(null);
-        cmbJaula.setValue("No");
+        cmbJaula.setValue(null);
         cmbPaseo.setValue("No");
         cmbInterior.setValue("No");
         cmbHeno.setValue("No");
